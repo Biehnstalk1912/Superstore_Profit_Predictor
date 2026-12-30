@@ -28,21 +28,21 @@ cp ~/Downloads/superstore.csv data/
 # Windows (PowerShell)
 copy $env:USERPROFILE\Downloads\superstore.csv data\
 
-# 3. Train the model
+### 3. Train the model
 
 In a terminal run:
 
 python train_model.py
 
 
-# 4. Run the app
+### 4. Run the app
 
 In a terminal run:
 
 python app.py
 
 
-## Superstore Profit Predictor Data Analysis
+### Superstore Profit Predictor Data Analysis
 
 A Flask web app that predicts whether a new order will make or lose money,
 trained on the Superstore dataset. 
