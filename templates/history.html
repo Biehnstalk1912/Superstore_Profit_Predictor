@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}History | Superstore Profit Predictor{% endblock %}
+{% block content %}
+
+<h2 class="mb-4 section-title">Prediction History</h2>
+
+{% if predictions %}
+<div class="card glass-card">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0 history-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Date</th>
+                        <th>Sales</th>
+                        <th>Qty</th>
+                        <th>Disc</th>
+                        <th>Category</th>
+                        <th>Sub-Cat</th>
+                        <th>Region</th>
+                        <th>Result</th>
+                        <th>Est. $</th>
+                        <th>Conf</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for p in predictions %}
+                    <tr>
+                        <td>{{ p.id }}</td>
+                        <td>{{ p.created_at.strftime('%m/%d %H:%M') }}</td>
+                        <td>${{ "%.2f"|format(p.sales) }}</td>
+                        <td>{{ p.quantity }}</td>
+                        <td>{{ "%.0f"|format(p.discount * 100) }}%</td>
+                        <td>{{ p.category }}</td>
+                        <td>{{ p.sub_category or "—" }}</td>
+                        <td>{{ p.region }}</td>
+                        <td>
+                            {% if p.is_profit %}
+                            <span class="badge bg-success">Profit</span>
+                            {% else %}
+                            <span class="badge bg-danger">Loss</span>
+                            {% endif %}
+                        </td>
+                        <td>${{ "%.2f"|format(p.profit_est) }}</td>
+                        <td>{{ "%.0f"|format(p.profit_conf * 100) }}%</td>
+                        <td class="text-end">
+                            <form method="POST" action="/history/{{ p.id }}/delete"
+                                  onsubmit="return confirm('Delete this prediction?')">
+                                <button type="submit" class="btn btn-sm btn-outline-danger py-0 px-1"
+                                        title="Delete">&#10005;</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<p class="text-secondary small mt-3">{{ predictions|length }} prediction(s) stored</p>
+{% else %}
+<div class="text-center text-secondary py-5">
+    <p class="fs-4 mb-2">&#128203;</p>
+    <p>No predictions yet. <a href="/predict" class="link-primary">Make one &rarr;</a></p>
+</div>
+{% endif %}
+
+{% endblock %}   

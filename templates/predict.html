@@ -1,0 +1,300 @@
+{% extends "base.html" %}
+{% block title %}Predict | Superstore Profit Predictor{% endblock %}
+{% block content %}
+
+<h2 class="mb-4 section-title">Order Profit Predictor</h2>
+
+<p class="text-secondary mb-4">
+    Enter the details of a new order below. The model will tell you
+    whether it's likely to make or lose money, and why.
+</p>
+
+{% if error %}
+<div class="alert alert-danger alert-dismissible fade show">
+    {{ error }}
+    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+</div>
+{% endif %}
+
+<div class="row g-4">
+    <div class="col-lg-6">
+        <div class="card glass-card">
+            <div class="card-header">
+                <h5 class="mb-0">Order Details</h5>
+            </div>
+            <div class="card-body p-4">
+                <form method="POST" action="/predict" enctype="application/x-www-form-urlencoded" id="predict-form">
+
+                    <div class="form-section">
+                        <h6 class="form-section-title">What are you selling?</h6>
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="category" class="form-label">Product Type</label>
+                                <select class="form-select" id="category" name="category" required
+                                        onchange="updateSubCategory(this.value)">
+                                    <option value="">Select...</option>
+                                    {% for c in categories %}
+                                    <option value="{{ c }}"
+                                        {% if result and result.inputs.category == c %}selected{% endif %}>
+                                        {{ c }}
+                                    </option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="sub_category" class="form-label">Specific Product</label>
+                                <select class="form-select" id="sub_category" name="sub_category">
+                                    <option value="">Any</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="row g-3 mt-3">
+                            <div class="col-md-6">
+                                <label for="price" class="form-label">Price Per Unit ($)</label>
+                                <input type="number" step="0.01" min="0" class="form-control"
+                                       id="price" name="price" required
+                                       value="{{ result.inputs.price if result else '' }}">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="quantity" class="form-label">How Many?</label>
+                                <input type="number" min="1" class="form-control"
+                                       id="quantity" name="quantity" required
+                                       value="{{ result.inputs.quantity if result else '1' }}">
+                            </div>
+                        </div>
+
+                        <div class="mt-3">
+                            <label for="discount" class="form-label">How Much Off? (%)</label>
+                            <input type="number" step="1" min="0" max="100" class="form-control"
+                                   id="discount" name="discount" required
+                                   value="{{ result.inputs.discount if result else '0' }}">
+                            <small class="text-secondary">0 = full price · 50 = half off · 100 = free</small>
+                        </div>
+
+                        <div class="mt-3 p-3 rounded calc-preview" id="calc-preview">
+                            <span class="text-secondary">Customer pays:</span>
+                            <strong id="calc-total" class="text-light">
+                                {% if result %}${{ "%.2f"|format(result.inputs.sales) }}{% else %}—{% endif %}
+                            </strong>
+                            <span class="text-secondary ms-2">
+                                ({{ result.inputs.quantity if result else '' }} ×
+                                ${{ "%.2f"|format(result.inputs.price) if result else '' }} ×
+                                {{ "%.0f"|format(100 - result.inputs.discount) if result else '100' }}%)
+                            </span>
+                        </div>
+                    </div>
+
+                    <hr class="my-4 section-divider">
+
+                    <div class="form-section">
+                        <h6 class="form-section-title">Who's buying &amp; how fast?</h6>
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="segment" class="form-label">Customer Type</label>
+                                <select class="form-select" id="segment" name="segment" required>
+                                    {% for s in segments %}
+                                    <option value="{{ s }}"
+                                        {% if result and result.inputs.segment == s %}selected{% endif %}>
+                                        {{ s }}
+                                    </option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="region" class="form-label">Where Are They?</label>
+                                <select class="form-select" id="region" name="region" required>
+                                    {% for r in regions %}
+                                    <option value="{{ r }}"
+                                        {% if result and result.inputs.region == r %}selected{% endif %}>
+                                        {{ r }}
+                                    </option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="mt-3">
+                            <label for="ship_mode" class="form-label">Delivery Speed</label>
+                            <select class="form-select" id="ship_mode" name="ship_mode" required>
+                                {% for m in ship_modes %}
+                                <option value="{{ m }}"
+                                    {% if result and result.inputs.ship_mode == m %}selected{% endif %}>
+                                    {{ m }}
+                                </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100 mt-4 predict-btn">
+                        Check Profitability
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="card glass-card" id="results-card">
+            <div class="card-header">
+                <h5 class="mb-0">Result</h5>
+            </div>
+            <div class="card-body p-4">
+
+                {% if result %}
+                <div class="text-center py-3">
+
+                    {% if result.profit_est >= 0 %}
+                    <div class="result-badge result-profit">
+                        <span class="badge-icon">&#11088;</span>
+                        THIS ORDER MAKES MONEY
+                    </div>
+                    {% else %}
+                    <div class="result-badge result-loss">
+                        <span class="badge-icon">&#9888;</span>
+                        THIS ORDER LOSES MONEY
+                    </div>
+                    {% endif %}
+
+                    <div class="row text-center mt-3">
+                        <div class="col-6">
+                            <h3 class="text-light mb-0">
+                                {% if result.profit_est >= 0 %}+{% else %}−{% endif %}${{ "%.2f"|format(result.profit_est | abs) }}
+                            </h3>
+                            <small class="text-secondary">
+                                {% if result.profit_est >= 0 %}You'd make{% else %}You'd lose{% endif %}
+                            </small>
+                        </div>
+                        <div class="col-6">
+                            <h3 class="text-light mb-0">{{ "%.0f"|format(result.profit_conf * 100) }}%</h3>
+                            <small class="text-secondary">How sure the model is</small>
+                        </div>
+                    </div>
+
+                    <!-- Confidence bar -->
+                    <div class="confidence-bar mt-3">
+                        <div class="confidence-fill
+                            {% if result.profit_est >= 0 %}fill-green{% else %}fill-red{% endif %}"
+                             style="width: {{ (result.profit_conf * 100) | round(0) }}%">
+                        </div>
+                    </div>
+
+                    <hr class="my-4">
+
+                    <!-- Why? -->
+                    <div class="text-start">
+                        <h6 class="form-section-title mb-3">Why?</h6>
+                        <ul class="reasons-list">
+                            {% for reason in result.reasons %}
+                            <li>{{ reason }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+
+                    <hr class="my-4">
+
+                    <!-- Input summary -->
+                    <div class="text-start">
+                        <h6 class="form-section-title mb-3">Your Inputs</h6>
+                        <div class="table-responsive">
+                            <table class="table table-sm table-bordered result-table">
+                                <tr>
+                                    <td class="fw-bold">Price</td>
+                                    <td>${{ "%.2f"|format(result.inputs.price) }}</td>
+                                    <td class="fw-bold">Qty</td>
+                                    <td>{{ result.inputs.quantity }}</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold">Discount</td>
+                                    <td>{{ "%.0f"|format(result.inputs.discount) }}% off</td>
+                                    <td class="fw-bold">Customer Pays</td>
+                                    <td>${{ "%.2f"|format(result.inputs.sales) }}</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold">Product</td>
+                                    <td>{{ result.inputs.category }}{% if result.inputs.sub_category %} / {{ result.inputs.sub_category }}{% endif %}</td>
+                                    <td class="fw-bold">Region</td>
+                                    <td>{{ result.inputs.region }}</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold">Customer</td>
+                                    <td>{{ result.inputs.segment }}</td>
+                                    <td class="fw-bold">Delivery</td>
+                                    <td>{{ result.inputs.ship_mode }}</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+                {% else %}
+                <div class="text-center text-secondary py-5">
+                    <p class="fs-1 mb-3">&#128221;</p>
+                    <p class="fs-5">Ready when you are</p>
+                    <p class="small mt-2">Fill in the order details on the left<br>and click <strong>Check Profitability</strong>.</p>
+                </div>
+                {% endif %}
+
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const subCatMap = {{ sub_categories | tojson }};
+
+    function updateSubCategory(category) {
+        const select = document.getElementById('sub_category');
+        select.innerHTML = '<option value="">Any</option>';
+        if (subCatMap[category]) {
+            subCatMap[category].forEach(sc => {
+                const opt = document.createElement('option');
+                opt.value = sc;
+                opt.textContent = sc;
+                select.appendChild(opt);
+            });
+        }
+    }
+
+    {% if result and result.inputs.category %}
+    updateSubCategory("{{ result.inputs.category }}");
+    {% if result.inputs.sub_category %}
+    document.getElementById('sub_category').value = "{{ result.inputs.sub_category }}";
+    {% endif %}
+    {% endif %}
+
+    document.getElementById('category').addEventListener('change',
+        function() { updateSubCategory(this.value); });
+
+    function updateCalcTotal() {
+        const price = parseFloat(document.getElementById('price').value) || 0;
+        const qty = parseInt(document.getElementById('quantity').value) || 1;
+        const disc = parseFloat(document.getElementById('discount').value) || 0;
+        const total = price * qty * (1 - disc / 100);
+        document.getElementById('calc-total').textContent =
+            total > 0 ? '$' + total.toFixed(2) : '$0.00';
+    }
+
+    document.getElementById('price').addEventListener('input', updateCalcTotal);
+    document.getElementById('quantity').addEventListener('input', updateCalcTotal);
+    document.getElementById('discount').addEventListener('input', updateCalcTotal);
+
+    {% if not result %}
+    updateCalcTotal();
+    {% endif %}
+
+    document.querySelectorAll('input[type=number]').forEach(function(input) {
+        input.addEventListener('wheel', function(e) {
+            e.preventDefault();
+        }, { passive: false });
+    });
+});
+</script>
+{% endblock %}   

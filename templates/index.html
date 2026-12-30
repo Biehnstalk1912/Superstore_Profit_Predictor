@@ -1,7 +1,139 @@
 {% extends "base.html" %}
-
-{% block title %}Home{% endblock %}
-
+{% block title %}Home | Superstore Profit Predictor{% endblock %}
 {% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8 text-center">
+        <h1 class="display-4 fw-bold mt-5 hero-title">
+            Will This Order Make Money?
+        </h1>
+        <p class="lead text-secondary mt-3">
+            A Random Forest model trained on 9,994 Superstore orders
+            predicts whether a new order will make or lose money —
+            and explains why.
+        </p>
+        <a href="/predict" class="btn btn-primary btn-lg mt-4 px-5 hero-btn">
+            Check an Order
+        </a>
+    </div>
+</div>
+
+<hr class="my-5">
+
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="card h-100 glass-card">
+            <div class="card-body text-center p-4">
+                <div class="icon-circle bg-primary-subtle mb-3">
+                    <span class="text-primary fs-3">&#128451;</span>
+                </div>
+                <h5 class="card-title">The Data</h5>
+                <p class="card-text text-secondary">
+                    9,994 orders across 4 regions, 3 product categories,
+                    and 17 sub-categories.
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 glass-card">
+            <div class="card-body text-center p-4">
+                <div class="icon-circle bg-success-subtle mb-3">
+                    <span class="text-success fs-3">&#129504;</span>
+                </div>
+                <h5 class="card-title">The Model</h5>
+                <p class="card-text text-secondary">
+                    Random Forest Classifier (200 trees) decides profit or loss.
+                    A second model gives a rough dollar estimate.
+                    80/20 stratified split.
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 glass-card">
+            <div class="card-body text-center p-4">
+                <div class="icon-circle bg-warning-subtle mb-3">
+                    <span class="text-warning fs-3">&#127919;</span>
+                </div>
+                <h5 class="card-title">The Insight</h5>
+                <p class="card-text text-secondary">
+                    Discount is the #1 predictor of loss.
+                    Orders above 20% discount lose money ~97% of the time.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-5">
+    <div class="col-12">
+        <h4 class="mb-4 text-center">Key Metrics</h4>
+        <div class="row g-3 text-center">
+            <div class="col-6 col-md-3">
+                <div class="card metric-card">
+                    <div class="card-body py-4">
+                        <h2 class="text-primary mb-1">94%</h2>
+                        <small class="text-secondary">Accuracy</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="card metric-card">
+                    <div class="card-body py-4">
+                        <h2 class="text-success mb-1">94%</h2>
+                        <small class="text-secondary">Loss Precision</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="card metric-card">
+                    <div class="card-body py-4">
+                        <h2 class="text-warning mb-1">$81</h2>
+                        <small class="text-secondary">MAE</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="card metric-card">
+                    <div class="card-body py-4">
+                        <h2 class="text-info mb-1">9,994</h2>
+                        <small class="text-secondary">Rows</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 mt-4">
+            <div class="card glass-card">
+                <div class="card-body p-4">
+                    <h6 class="form-section-title mb-3">What Do These Numbers Mean?</h6>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <p class="mb-2">
+                                <strong class="text-primary">94% Accuracy</strong>
+                                <span class="text-secondary">— The model correctly labels an order as profitable or loss-making 94 out of 100 times.</span>
+                            </p>
+                            <p class="mb-2">
+                                <strong class="text-success">94% Loss Precision</strong>
+                                <span class="text-secondary">— When the model flags an order as "loss-making," it's right 94% of the time.</span>
+                            </p>
+                        </div>
+                        <div class="col-md-6">
+                            <p class="mb-2">
+                                <strong class="text-warning">$81 MAE</strong>
+                                <span class="text-secondary">— On average, the estimated profit is off by about $81 from the actual.</span>
+                            </p>
+                            <p class="mb-0">
+                                <strong class="text-info">9,994 Rows</strong>
+                                <span class="text-secondary">— The number of order line items the model was trained on (80% ≈ 8,000 training rows, 20% ≈ 2,000 test rows).</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 
 {% endblock %}   

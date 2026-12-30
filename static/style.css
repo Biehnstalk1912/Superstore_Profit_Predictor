@@ -1,65 +1,373 @@
+/* ── Variables ─────────────────────────────────────────── */
 :root {
-    --accent: Green;
-    --accent-hover: Green;
+    --bg-primary: #0f0f1a;
+    --bg-secondary: #1a1a2e;
+    --bg-card: #16213e;
+    --bg-input: #0f3460;
+    --accent: #e94560;
+    --accent-hover: #ff6b81;
+    --text-primary: #eaeaea;
+    --text-secondary: #a0a0b0;
+    --border: #2a2a4a;
+    --glow: rgba(233, 69, 96, 0.15);
+}
+
+/* ── Base ──────────────────────────────────────────────── */
+* {
+    box-sizing: border-box;
 }
 
 body {
-    background-color: Skyblue;
-    color: #e2e8f0;
+    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+    background: var(--bg-primary);
+    background-image:
+        radial-gradient(ellipse at 20% 50%, rgba(233, 69, 96, 0.05) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 20%, rgba(15, 52, 96, 0.3) 0%, transparent 50%);
+    color: var(--text-primary);
     min-height: 100vh;
 }
 
+/* ── Navbar ────────────────────────────────────────────── */
 .navbar {
-    --bs-navbar-color: #cbd5e1;
-    --bs-navbar-hover-color: var(--accent-hover);
-    --bs-navbar-active-color: var(--accent);
-    --bs-navbar-brand-color: #fff;
-    --bs-navbar-brand-hover-color: var(--accent-hover);
-    background: linear-gradient(90deg, #1e293b 0%, #334155 100%);
-    box-shadow: 0 2px 12px rgba(210, 59, 59, 0.4);
+    background: rgba(15, 15, 26, 0.95) !important;
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0.75rem 0;
 }
 
 .navbar-brand {
     font-weight: 700;
-    font-size: 1.3rem;
-    letter-spacing: 0.5px;
+    font-size: 1.1rem;
+    letter-spacing: -0.5px;
+    color: var(--accent) !important;
 }
 
-.btn-primary {
-    background-color: var(--accent);
-    border-color: var(--accent);
-    transition: all 0.2s ease;
-}
-.btn-primary:hover {
-    background-color: var(--accent-hover);
-    border-color: var(--accent-hover);
-    transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
-}
-
-.form-control {
-    background-color: #1e293b;
-    border-color: #334155;
-    color: #e2e8f0;
-}
-.form-control:focus {
-    background-color: #1e293b;
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
-    color: #fff;
-}
-.form-label {
-    color: #94a3b8;
-    font-size: 0.9rem;
+.nav-link {
+    color: var(--text-secondary) !important;
     font-weight: 500;
+    transition: color 0.2s;
 }
 
-h1 {
+.nav-link:hover,
+.nav-link.active {
+    color: var(--accent) !important;
+}
+
+/* ── Hero ──────────────────────────────────────────────── */
+.hero-title {
+    background: linear-gradient(135deg, #eaeaea 0%, #e94560 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.hero-btn {
+    background: var(--accent);
+    border: none;
+    border-radius: 0.5rem;
+    padding: 0.75rem 2rem;
+    font-weight: 600;
+    transition: all 0.3s;
+    box-shadow: 0 4px 20px var(--glow);
+}
+
+.hero-btn:hover {
+    background: var(--accent-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px var(--glow);
+}
+
+/* ── Section Title ─────────────────────────────────────── */
+.section-title {
     font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+/* ── Cards ─────────────────────────────────────────────── */
+.glass-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    transition: all 0.3s ease;
+}
+
+.glass-card:hover {
+    border-color: var(--accent);
+    box-shadow: 0 8px 32px rgba(233, 69, 96, 0.1);
+    transform: translateY(-3px);
+}
+
+.glass-card .card-header {
+    background: transparent;
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 1.5rem;
+}
+
+/* ── Metric Cards ──────────────────────────────────────── */
+.metric-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    text-align: center;
+    transition: all 0.3s;
+}
+
+.metric-card:hover {
+    border-color: var(--accent);
+    box-shadow: 0 4px 20px var(--glow);
+}
+
+.metric-card h2 {
+    font-weight: 800;
+    font-size: 1.75rem;
+}
+
+/* ── Icon Circles ──────────────────────────────────────── */
+.icon-circle {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ── Form Sections ─────────────────────────────────────── */
+.form-section-title {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+}
+
+.section-divider {
+    border-color: var(--border);
+    opacity: 0.5;
+}
+
+/* ── Form ──────────────────────────────────────────────── */
+.form-label {
+    font-weight: 600;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-secondary);
+}
+
+.form-control,
+.form-select {
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    border-radius: 0.5rem;
+    padding: 0.65rem 0.9rem;
+    transition: all 0.2s;
+}
+
+.form-control:focus,
+.form-select:focus {
+    background: var(--bg-input);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--glow);
     color: #fff;
 }
 
-.card {
-    background-color: #1e293b;
-    border: 1px solid #334155;
+.form-select option {
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+}
+
+/* ── Hide number input spinners ────────────────────────── */
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+input[type=number] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+/* ── Predict Button ────────────────────────────────────── */
+.predict-btn {
+    background: var(--accent);
+    border: none;
+    border-radius: 0.5rem;
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 0.75rem;
+    transition: all 0.3s;
+    box-shadow: 0 4px 15px var(--glow);
+}
+
+.predict-btn:hover {
+    background: var(--accent-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px var(--glow);
+}
+
+/* ── Result Badges ─────────────────────────────────────── */
+.result-badge {
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding: 0.75rem 1.25rem;
+    border-radius: 0.75rem;
+    display: inline-block;
+}
+
+.badge-icon {
+    font-size: 1.5rem;
+    margin-right: 0.5rem;
+}
+
+.result-profit {
+    color: #4ade80;
+    background: rgba(74, 222, 128, 0.1);
+    border: 1px solid rgba(74, 222, 128, 0.3);
+}
+
+.result-loss {
+    color: #f87171;
+    background: rgba(248, 113, 113, 0.1);
+    border: 1px solid rgba(248, 113, 113, 0.3);
+}
+
+/* ── Confidence Bar ────────────────────────────────────── */
+.confidence-bar {
+    height: 8px;
+    background: var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    max-width: 300px;
+    margin: 0 auto;
+}
+
+.confidence-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.5s ease;
+}
+
+.fill-green {
+    background: linear-gradient(90deg, #4ade80, #22c55e);
+}
+
+.fill-red {
+    background: linear-gradient(90deg, #f87171, #ef4444);
+}
+
+/* ── Reasons List ──────────────────────────────────────── */
+.reasons-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.reasons-list li {
+    position: relative;
+    padding: 0.5rem 0 0.5rem 1.5rem;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+.reasons-list li::before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: 700;
+}
+
+/* ── Result Table ──────────────────────────────────────── */
+.result-table {
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--text-primary);
+    --bs-table-border-color: var(--border);
+}
+
+.result-table td {
+    font-size: 0.85rem;
+    vertical-align: middle;
+    padding: 0.5rem 0.75rem;
+}
+
+/* ── Warning Box ───────────────────────────────────────── */
+.warning-box {
+    border-radius: 0.5rem;
+    background: rgba(251, 191, 36, 0.1);
+    border: 1px solid rgba(251, 191, 36, 0.3);
+    color: #fbbf24;
+}
+
+/* ── Calc Preview ──────────────────────────────────────── */
+.calc-preview {
+    background: rgba(15, 52, 96, 0.3);
+    border: 1px solid var(--border);
+}
+
+/* ── History Table ─────────────────────────────────────── */
+.history-table {
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--text-primary);
+    --bs-table-hover-bg: rgba(233, 69, 96, 0.05);
+    --bs-table-border-color: var(--border);
+}
+
+.history-table thead th {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-secondary);
+    border-color: var(--border);
+}
+
+.history-table tbody td {
+    font-size: 0.85rem;
+    border-color: var(--border);
+}
+
+/* ── Footer ────────────────────────────────────────────── */
+footer {
+    border-color: var(--border) !important;
+}
+
+/* ── Alerts ────────────────────────────────────────────── */
+.alert-danger {
+    background: rgba(248, 113, 113, 0.1);
+    border: 1px solid rgba(248, 113, 113, 0.3);
+    color: #f87171;
+}
+
+/* ── Scrollbar ─────────────────────────────────────────── */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent);
+}
+
+/* ── Responsive ────────────────────────────────────────── */
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 1.75rem;
+    }
+
+    .result-badge {
+        font-size: 1rem;
+    }
 }   
