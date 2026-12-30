@@ -1,4 +1,48 @@
-# Superstore Profit Predictor
+# Download Steps
+
+### 1. Prerequisites
+
+- Python 3.10+
+- A CSV file of the Superstore dataset: ((https://www.kaggle.com/datasets/vivek468/superstore-dataset-final)
+)
+
+### 2. Clone & Set Up
+
+```bash
+# Clone the repo
+git clone https://github.com/Biehnstalk1912/Superstore_Profit_Predictor
+cd ds-portfolio
+
+# Create and activate a virtual environment
+python -m venv env
+source env/bin/activate        # Windows: env\Scripts\activate
+
+# Install dependencies
+pip install -r requirements.txt
+
+# Download Dataset
+
+# Linux/Mac
+cp ~/Downloads/superstore.csv data/
+
+# Windows (PowerShell)
+copy $env:USERPROFILE\Downloads\superstore.csv data\
+
+# 3. Train the model
+
+In a terminal run:
+
+python train_model.py
+
+
+# 4. Run the app
+
+In a terminal run:
+
+python app.py
+
+
+## Superstore Profit Predictor Data Analysis
 
 A Flask web app that predicts whether a new order will make or lose money,
 trained on the Superstore dataset. 
@@ -48,9 +92,9 @@ The classifier decides whether an order is profitable or loss-making giving a re
 
 ## Limitations 
 
-Trained on a single year of data; seasonality not captured.
-No customer-level features (repeat purchase rate, LTV).
-Regression R² near zero — the model is better as a direction indicator than a dollar predictor.
-Sub-category is optional; when omitted, all sub-category dummies default to 0.
-Extreme discounts (>50%): The dataset contains no orders with discounts this extreme, so the model has insufficient examples to learn the pattern. 
-Classifier confidence < 50%: When the model is less certain than a coin flip, the prediction should be treated as unreliable. The UI still displays the result but the low confidence bar signals uncertainty.
+- Trained on a single year of data; seasonality not captured.
+- No customer-level features (repeat purchase rate, LTV).
+- Regression R² near zero — the model is better as a direction indicator than a dollar predictor.
+- Sub-category is optional; when omitted, all sub-category dummies default to 0.
+- Extreme discounts (>50%): The dataset contains no orders with discounts this extreme, so the model has insufficient examples to learn the pattern. 
+- Classifier confidence < 50%: When the model is less certain than a coin flip, the prediction should be treated as unreliable. The UI still displays the result but the low confidence bar signals uncertainty.
